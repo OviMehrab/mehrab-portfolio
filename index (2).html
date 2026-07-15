@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mehrab — Logistics &amp; Operations Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eae7de;
+    --panel:#fbfaf6;
+    --ink:#171a1f;
+    --ink-soft:#5b5f68;
+    --navy:#1f2a44;
+    --navy-soft:#3a4568;
+    --amber:#e2831e;
+    --amber-soft:#f4c78a;
+    --line:#cfcabb;
+    --line-strong:#171a1f;
+    --font-display:'Space Grotesk', sans-serif;
+    --font-body:'IBM Plex Sans', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px);
+    background-size: 100% 42px;
+    background-attachment:local;
+  }
+
+  ::selection{ background:var(--amber); color:var(--navy); }
+
+  a{ color:inherit; }
+
+  .wrap{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- Top ticker ---------- */
+  .ticker{
+    background:var(--navy);
+    color:var(--amber-soft);
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    padding:7px 0;
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .ticker-track{
+    display:inline-block;
+    padding-left:100%;
+    animation:ticker 26s linear infinite;
+  }
+  @keyframes ticker{
+    0%{ transform:translateX(0); }
+    100%{ transform:translateX(-100%); }
+  }
+
+  /* ---------- Hero / Waybill ---------- */
+  header.hero{
+    padding:56px 0 40px;
+  }
+  .waybill{
+    background:var(--panel);
+    border:1.5px solid var(--line-strong);
+    position:relative;
+    padding:28px 30px 32px;
+  }
+  .waybill::before,
+  .waybill::after{
+    content:"";
+    position:absolute;
+    top:-1px; bottom:-1px;
+    width:14px;
+    background-image: radial-gradient(circle, var(--bg) 4px, transparent 4.2px);
+    background-size: 14px 18px;
+    background-position: center;
+  }
+  .waybill::before{ left:-7px; }
+  .waybill::after{ right:-7px; }
+
+  .waybill-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    gap:20px;
+    flex-wrap:wrap;
+    border-bottom:1px dashed var(--line-strong);
+    padding-bottom:18px;
+    margin-bottom:22px;
+  }
+  .waybill-id{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+  }
+  .waybill-id strong{ color:var(--navy); }
+  .status-tag{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    background:var(--amber);
+    color:#241300;
+    padding:5px 10px;
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+  }
+  .status-tag .dot{
+    width:6px; height:6px;
+    background:#241300;
+    border-radius:50%;
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:.25; }
+  }
+
+  h1.name{
+    font-family:var(--font-display);
+    font-size:clamp(40px, 7vw, 68px);
+    line-height:0.95;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  .role-line{
+    font-family:var(--font-mono);
+    font-size:15px;
+    color:var(--navy);
+    margin:0 0 26px;
+  }
+  .role-line .divider{ color:var(--amber); margin:0 8px; }
+
+  /* Route animation */
+  .route{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:26px 0 8px;
+    font-family:var(--font-mono);
+    font-size:13px;
+  }
+  .route .city{
+    white-space:nowrap;
+    font-weight:500;
+  }
+  .route-track{
+    position:relative;
+    flex:1;
+    height:20px;
+  }
+  .route-track svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .route-line{
+    stroke:var(--line-strong);
+    stroke-width:1.5;
+    stroke-dasharray:4 5;
+  }
+  .route-plane{
+    animation: fly 3.4s ease-in-out infinite;
+  }
+  @keyframes fly{
+    0%{ transform:translateX(0); }
+    50%{ transform:translateX(calc(100% - 100%)); }
+  }
+  .route-plane-outer{ animation: flyMove 3.4s ease-in-out infinite; }
+  @keyframes flyMove{
+    0%{ transform:translateX(0px); }
+    100%{ transform:translateX(var(--travel, 260px)); }
+  }
+
+  .hero-actions{
+    display:flex;
+    gap:12px;
+    margin-top:28px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    font-family:var(--font-mono);
+    font-size:13px;
+    letter-spacing:.03em;
+    text-decoration:none;
+    padding:12px 20px;
+    border:1.5px solid var(--line-strong);
+    display:inline-block;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-primary{
+    background:var(--navy);
+    color:#fff;
+    border-color:var(--navy);
+  }
+  .btn-primary:hover{ background:var(--amber); border-color:var(--amber); color:#241300; transform:translateY(-2px); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--bg); transform:translateY(-2px); }
+
+  /* ---------- Section shell ---------- */
+  section{
+    padding:70px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--amber);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:26px; height:1px;
+    background:var(--amber);
+  }
+  h2.section-title{
+    font-family:var(--font-display);
+    font-size:clamp(26px,4vw,36px);
+    margin:0 0 30px;
+  }
+
+  .reveal{
+    opacity:0;
+    transform:translateY(18px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+  /* About */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap:40px;
+  }
+  .about-text p{ margin:0 0 16px; color:var(--ink); max-width:56ch; }
+  .stat-box{
+    border:1px solid var(--line-strong);
+    padding:18px;
+    background:var(--panel);
+  }
+  .stat-box + .stat-box{ margin-top:14px; }
+  .stat-num{
+    font-family:var(--font-display);
+    font-size:30px;
+    color:var(--navy);
+    display:block;
+  }
+  .stat-label{
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:var(--ink-soft);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+  }
+
+  /* Experience timeline (tracking checkpoints) */
+  .timeline{
+    position:relative;
+    padding-left:34px;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute;
+    left:6px; top:6px; bottom:6px;
+    width:1.5px;
+    background-image: linear-gradient(var(--line-strong) 60%, transparent 40%);
+    background-size: 1.5px 8px;
+  }
+  .checkpoint{
+    position:relative;
+    padding-bottom:38px;
+  }
+  .checkpoint:last-child{ padding-bottom:0; }
+  .checkpoint::before{
+    content:"";
+    position:absolute;
+    left:-34px; top:2px;
+    width:11px; height:11px;
+    border-radius:50%;
+    background:var(--amber);
+    border:2px solid var(--ink);
+  }
+  .cp-meta{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink-soft);
+    margin-bottom:6px;
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+  }
+  .cp-meta .badge{
+    color:var(--navy);
+    border:1px solid var(--navy);
+    padding:1px 7px;
+  }
+  .checkpoint h3{
+    font-family:var(--font-display);
+    font-size:21px;
+    margin:0 0 4px;
+  }
+  .checkpoint .org{
+    color:var(--ink-soft);
+    font-size:14px;
+    margin-bottom:12px;
+  }
+  .checkpoint ul{
+    margin:0;
+    padding-left:18px;
+  }
+  .checkpoint li{ margin-bottom:7px; }
+
+  /* Skills manifest */
+  .manifest{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+    gap:1px;
+    background:var(--line-strong);
+    border:1px solid var(--line-strong);
+  }
+  .manifest-col{
+    background:var(--panel);
+    padding:22px;
+  }
+  .manifest-col h4{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--navy);
+    margin:0 0 14px;
+    padding-bottom:10px;
+    border-bottom:1px dashed var(--line);
+  }
+  .tag-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:14px;
+    padding:7px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .tag-row:last-child{ border-bottom:none; }
+  .tag-row .lv{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+
+  /* Certificates */
+  .cert-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:18px;
+  }
+  .cert-card{
+    border:1px solid var(--line-strong);
+    background:var(--panel);
+    padding:20px;
+    position:relative;
+    overflow:hidden;
+    transition:transform .18s ease;
+  }
+  .cert-card:hover{ transform:translateY(-4px); }
+  .cert-card::after{
+    content:"VERIFIED";
+    position:absolute;
+    top:14px; right:-30px;
+    transform:rotate(35deg);
+    font-family:var(--font-mono);
+    font-size:10px;
+    letter-spacing:.1em;
+    color:var(--amber-soft);
+    border-top:1px solid var(--amber-soft);
+    border-bottom:1px solid var(--amber-soft);
+    padding:2px 34px;
+  }
+  .cert-card.pending::after{
+    content:"IN PROGRESS";
+    color:var(--ink-soft);
+    border-color:var(--line-strong);
+  }
+  .cert-card h4{
+    font-family:var(--font-display);
+    font-size:17px;
+    margin:0 0 6px;
+    max-width:80%;
+  }
+  .cert-card p{
+    font-size:13px;
+    color:var(--ink-soft);
+    margin:0;
+  }
+
+  /* Contact / QR */
+  .contact-wrap{
+    display:grid;
+    grid-template-columns:1fr 220px;
+    gap:40px;
+    align-items:center;
+  }
+  .qr-box{
+    width:100%;
+    aspect-ratio:1;
+    border:1.5px dashed var(--line-strong);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    padding:14px;
+  }
+  .contact-list{
+    list-style:none;
+    padding:0; margin:18px 0 0;
+    font-family:var(--font-mono);
+    font-size:14px;
+  }
+  .contact-list li{ margin-bottom:8px; }
+  .contact-list a{ text-decoration:none; border-bottom:1px solid var(--amber); }
+
+  footer{
+    padding:26px 0 60px;
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--ink-soft);
+    text-align:center;
+  }
+
+  @media (max-width:720px){
+    .about-grid, .contact-wrap{ grid-template-columns:1fr; }
+    .waybill{ padding:22px 18px 26px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker" aria-hidden="true">
+  <span class="ticker-track">
+    DHK → FRA &nbsp;•&nbsp; DELIVERY MANAGEMENT &nbsp;•&nbsp; ORDER TRACKING &nbsp;•&nbsp; SHOP OPERATIONS &nbsp;•&nbsp; DIGITAL MARKETING &nbsp;•&nbsp; DHK → FRA &nbsp;•&nbsp; DELIVERY MANAGEMENT &nbsp;•&nbsp; ORDER TRACKING &nbsp;•&nbsp; SHOP OPERATIONS &nbsp;•&nbsp; DIGITAL MARKETING &nbsp;•&nbsp;
+  </span>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="waybill reveal in">
+      <div class="waybill-top">
+        <div class="waybill-id">
+          APPLICANT ID <strong>MHB–2026–LOG</strong><br>
+          ORIGIN: DHAKA, BD &nbsp;→&nbsp; DESTINATION: GERMANY (AUSBILDUNG)
+        </div>
+        <div class="status-tag"><span class="dot"></span> Available for Ausbildung 2026</div>
+      </div>
+
+      <h1 class="name">Mehrab</h1>
+      <p class="role-line">Applying for<span class="divider">/</span>Fachkraft für Lagerlogistik<span class="divider">·</span>Logistics &amp; Warehouse Operations</p>
+
+      <div class="route" aria-hidden="true">
+        <span class="city">DHAKA</span>
+        <div class="route-track">
+          <svg viewBox="0 0 260 20" preserveAspectRatio="none">
+            <line x1="0" y1="10" x2="260" y2="10" class="route-line"/>
+            <g class="route-plane-outer" style="--travel:236px">
+              <circle cx="6" cy="10" r="4" fill="#e2831e" stroke="#171a1f" stroke-width="1.5"/>
+            </g>
+          </svg>
+        </div>
+        <span class="city">GERMANY</span>
+      </div>
+
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary">View experience</a>
+        <a href="#contact" class="btn btn-ghost">Contact</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="eyebrow">Profile</div>
+    <h2 class="section-title reveal">About</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a logistics and operations professional based in Dhaka, currently preparing to relocate to Germany on an Ausbildung visa in the logistics sector. Over three years managing operations across a 14-outlet gift shop chain, I built hands-on experience in delivery coordination, shop-level operations and order tracking — the kind of structured, detail-heavy work that logistics runs on.</p>
+        <p>Alongside operations, I've developed a practical toolkit in digital marketing and e-commerce — from running Meta ad campaigns to building Shopify storefronts — which I bring as an added layer of value, not a replacement for the operational core.</p>
+      </div>
+      <div class="reveal">
+        <div class="stat-box">
+          <span class="stat-num">3 yrs</span>
+          <span class="stat-label">Delivery &amp; shop operations experience</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">14</span>
+          <span class="stat-label">Retail outlets coordinated</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">B1</span>
+          <span class="stat-label">German — exam scheduled</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow">Track record</div>
+    <h2 class="section-title reveal">Experience</h2>
+
+    <div class="timeline">
+      <div class="checkpoint reveal">
+        <div class="cp-meta">
+          <span class="badge">2023 – 2026</span>
+          <span>Dhaka, Bangladesh</span>
+        </div>
+        <h3>Operations &amp; Delivery Coordinator</h3>
+        <div class="org">Gift Shop Retail Chain — 14 outlets</div>
+        <ul>
+          <li>Managed day-to-day delivery operations across a 14-store network, coordinating dispatch schedules and delivery staff.</li>
+          <li>Tracked order status end-to-end and maintained daily logs in Google Sheets, keeping stock and delivery data accurate across locations.</li>
+          <li>Oversaw shop-level operations — stock flow, staff coordination and customer handoff — ensuring smooth service during peak periods.</li>
+          <li>Applied advanced customer communication practices (certified) to resolve delivery issues and maintain customer trust.</li>
+        </ul>
+      </div>
+
+      <div class="checkpoint reveal">
+        <div class="cp-meta">
+          <span class="badge">Ongoing</span>
+          <span>Self-directed</span>
+        </div>
+        <h3>Digital Marketing &amp; E-commerce Practice</h3>
+        <div class="org">Independent / Freelance</div>
+        <ul>
+          <li>Designed and ran Meta digital marketing campaigns for small e-commerce brands.</li>
+          <li>Built Shopify storefronts and structured end-to-end e-commerce business design.</li>
+          <li>Produced visual assets using Canva, Adobe Photoshop and Illustrator for product and campaign content.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="eyebrow">Manifest</div>
+    <h2 class="section-title reveal">Skills</h2>
+    <div class="manifest reveal">
+      <div class="manifest-col">
+        <h4>Logistics &amp; Operations</h4>
+        <div class="tag-row"><span>Delivery Management</span><span class="lv">Advanced</span></div>
+        <div class="tag-row"><span>Shop / Site Operations</span><span class="lv">Advanced</span></div>
+        <div class="tag-row"><span>Order Tracking Systems</span><span class="lv">Advanced</span></div>
+        <div class="tag-row"><span>Data Logging (Google Sheets)</span><span class="lv">Advanced</span></div>
+      </div>
+      <div class="manifest-col">
+        <h4>Digital &amp; Creative</h4>
+        <div class="tag-row"><span>Meta Ads Manager</span><span class="lv">Intermediate</span></div>
+        <div class="tag-row"><span>Canva</span><span class="lv">Advanced</span></div>
+        <div class="tag-row"><span>Photoshop / Illustrator</span><span class="lv">Basic</span></div>
+        <div class="tag-row"><span>Shopify Store Design</span><span class="lv">Intermediate</span></div>
+      </div>
+      <div class="manifest-col">
+        <h4>Languages</h4>
+        <div class="tag-row"><span>Bengali</span><span class="lv">Native</span></div>
+        <div class="tag-row"><span>English</span><span class="lv">Fluent</span></div>
+        <div class="tag-row"><span>German</span><span class="lv">B1 (in progress)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="wrap">
+    <div class="eyebrow">Documentation</div>
+    <h2 class="section-title reveal">Certificates</h2>
+    <div class="cert-grid reveal">
+      <div class="cert-card">
+        <h4>HSC Certificate</h4>
+        <p>Higher Secondary School Certificate, Bangladesh National Curriculum.</p>
+      </div>
+      <div class="cert-card pending">
+        <h4>German B1 (Goethe / telc)</h4>
+        <p>Exam scheduled — certificate to follow.</p>
+      </div>
+      <div class="cert-card">
+        <h4>Advanced Customer Communication</h4>
+        <p>Government of Bangladesh recognized certification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:none;">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2 class="section-title reveal">Contact</h2>
+    <div class="contact-wrap reveal">
+      <div>
+        <p style="max-width:48ch;color:var(--ink-soft);">Open to Ausbildung opportunities in logistics and warehouse operations across Germany. Full CV available on request.</p>
+        <ul class="contact-list">
+          <li>Email — <a href="mailto:your.email@example.com">your.email@example.com</a></li>
+          <li>Phone / WhatsApp — <a href="#">+880 XXX XXX XXXX</a></li>
+          <li>LinkedIn — <a href="#">linkedin.com/in/your-handle</a></li>
+        </ul>
+      </div>
+      <div class="qr-box">
+        Place this page's QR code on your CV — point it here
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Portfolio last updated — 2026 &nbsp;•&nbsp; Built for Ausbildung application, Germany
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el=> io.observe(el));
+</script>
+
+</body>
+</html>
